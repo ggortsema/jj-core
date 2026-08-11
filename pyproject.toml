@@ -1,0 +1,55 @@
+[project]
+name = "jj-core"
+version = "0.1.0"
+description = "Extensible core runtime and CLI for Johnny-Johnny."
+readme = "README.md"
+authors = [
+    { name = "Grant Gortsema", email = "grant.gortsema@gmail.com" },
+]
+requires-python = ">=3.12"
+keywords = ["cli", "plugins", "developer-tools", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "packaging>=24,<26",
+    "rich>=13.9,<16",
+    "typer>=0.16,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/ggortsema/jj-core"
+Repository = "https://github.com/ggortsema/jj-core"
+Issues = "https://github.com/ggortsema/jj-core/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3,<10",
+]
+
+[project.scripts]
+jj = "jj_core.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "jj_core"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+markers = [
+    "integration: exercises uv tool installation in an isolated runtime",
+]
